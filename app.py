@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, send_from_directory
 
 app = Flask(__name__, static_url_path='/static')
 
@@ -14,6 +14,15 @@ def meetup():
 @app.route("/support")
 def support():
     return render_template('support.html', title="Support", description="Puzzlelopolis depends on support for puzzlers like you.")
+
+@app.route('/archives/<path:path>')
+def archives(path):
+    return send_from_directory('archives', path)
+
+@app.route('/answers/<path:path>')
+def answers(path):
+    return send_from_directory('answers', path)
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=os.environ.get("PORT", 5000), debug=os.environ.get("FLASK_DEBUG", "0") == "1")
