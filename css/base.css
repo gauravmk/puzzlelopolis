@@ -1,0 +1,20 @@
+body {
+  background-image: url("/images/paper.jpg");
+  background-size: 1500px;
+}
+
+.container {
+  margin-bottom: 48px;
+}
+
+.typewriter {
+  font-family: courier, monospace;
+}
+
+.georgia, p {
+  font-family: georgia, serif;
+}
+
+.sans {
+  font-family: "Jost", sans-serif
+}
